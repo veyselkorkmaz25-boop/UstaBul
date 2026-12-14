@@ -53,7 +53,9 @@ export default function App() {
             <Text style={styles.infoText}>Teklifleri incele, sana uygun ustayı seç, değerlendirmeleri gör.</Text>
           </View>
           <Pressable onPress={() => { setRole('provider'); setScreen('login'); }}>
-            <Text style={styles.providerLink}>Usta mısın? Hemen kayıt ol →</Text>
+           <Pressable onPress={() => setScreen('register')}>
+  <Text style={styles.providerLink}>Usta mısın? Hemen kayıt ol →</Text>
+</Pressable>
           </Pressable>
         </ScrollView>
       ) : screen === 'login' ? (
