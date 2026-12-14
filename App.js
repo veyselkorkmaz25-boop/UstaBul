@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import {
+import { supabase } from './src/lib/supabase';{
   SafeAreaView, View, Text, TextInput, Pressable, ScrollView,
   StyleSheet
 } from 'react-native';
