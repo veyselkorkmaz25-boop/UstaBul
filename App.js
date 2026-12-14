@@ -23,9 +23,9 @@ export default function App() {
       <View style={styles.header}>
         <Text style={styles.logo}>usta<Text style={styles.gold}>bul</Text></Text>
           <Text style={styles.loginText}>Giriş yap</Text>
-        </Pressable>
-      <Pressable onPress={() => setScreen('login')} style={styles.loginButton}>
-        </View>
+        </Pr
+     <Pressable onPress={() => setScreen('register')} style={styles.loginButton}>
+        </View>essable>
 
       {screen === 'home' ? (
         <ScrollView contentContainerStyle={styles.content}>
@@ -34,7 +34,7 @@ export default function App() {
             <Text style={styles.title}>Aradığın usta,{'\n'}bir tık uzağında.</Text>
             <Text style={styles.subtitle}>İhtiyacını anlat, ustalardan teklifleri karşılaştır.</Text>
             <Pressable style={styles.primary}>
-  <Text style={styles.primaryText}>Giriş yap</Text>
+  <Text style={styles.primaryText}>Kayıt Ol</Text>
 </Pressable>
             <Text style={styles.note}>Ücretsiz talep oluştur · Teklifleri karşılaştır</Text>
           </View>
