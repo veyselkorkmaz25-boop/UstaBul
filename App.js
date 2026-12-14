@@ -32,9 +32,9 @@ export default function App() {
             <Text style={styles.eyebrow}>USTANI BUL, İŞİNİ HALLET</Text>
             <Text style={styles.title}>Aradığın usta,{'\n'}bir tık uzağında.</Text>
             <Text style={styles.subtitle}>İhtiyacını anlat, ustalardan teklifleri karşılaştır.</Text>
-            <Pressable style={styles.primary} onPress={() => setScreen('request')}>
-              <Text style={styles.primaryText}>Hemen usta bul →</Text>
-            </Pressable>
+            <Pressable style={styles.primary}>
+  <Text style={styles.primaryText}>Giriş yap</Text>
+</Pressable>
             <Text style={styles.note}>Ücretsiz talep oluştur · Teklifleri karşılaştır</Text>
           </View>
 
