@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "UstaBul",
+    "slug": "ustabul",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ustabul.app"
+    },
+    "android": {
+      "package": "com.ustabul.app"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
