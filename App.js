@@ -12,6 +12,7 @@ const categories = [
 
 export default function App() {
   const [screen, setScreen] = useState('home');
+  const [fullName, setFullName] = useState('');
   const [role, setRole] = useState('customer');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -21,10 +22,10 @@ export default function App() {
       <StatusBar style="dark" />
       <View style={styles.header}>
         <Text style={styles.logo}>usta<Text style={styles.gold}>bul</Text></Text>
-        <Pressable onPress={() => setScreen('login')} style={styles.loginButton}>
           <Text style={styles.loginText}>Giriş yap</Text>
         </Pressable>
-      </View>
+      <Pressable onPress={() => setScreen('login')} style={styles.loginButton}>
+        </View>
 
       {screen === 'home' ? (
         <ScrollView contentContainerStyle={styles.content}>
@@ -51,13 +52,31 @@ export default function App() {
           <View style={styles.infoCard}>
             <Text style={styles.infoTitle}>İşini güvenle hallet.</Text>
             <Text style={styles.infoText}>Teklifleri incele, sana uygun ustayı seç, değerlendirmeleri gör.</Text>
-          </View>
-          <Pressable onPress={() => { setRole('provider'); setScreen('login'); }}>
-           <Pressable onPress={() => setScreen('register')}>
+       </View>
+<Pressable onPress={() => {
+  setRole('provider');
+  setScreen('register');
+}}>
   <Text style={styles.providerLink}>Usta mısın? Hemen kayıt ol →</Text>
 </Pressable>
-          </Pressable>
-        </ScrollView>
+       </ScrollView>
+) : screen === 'register' ? (
+  <ScrollView contentContainerStyle={styles.formContent}>
+    <Text style={styles.sectionTitle}>Hesap oluştur</Text>
+    <TextInput value={fullName} onChangeText={setFullName} placeholder="Ad soyad" style={styles.input} />
+    <TextInput value={email} onChangeText={setEmail} placeholder="E-posta" autoCapitalize="none" style={styles.input} />
+    <TextInput value={password} onChangeText={setPassword} placeholder="Şifre" secureTextEntry style={styles.input} />
+    <Pressable style={styles.primary} onPress={async () => {
+      const { error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: fullName, role } }
+      });
+      alert(error ? error.message : 'Kayıt başarılı! E-postanı kontrol et.');
+    }}>
+      <Text style={styles.primaryText}>Kayıt ol</Text>
+    </Pressable>
+  </ScrollView>
       ) : screen === 'login' ? (
         <ScrollView contentContainerStyle={styles.formContent}>
           <Text style={styles.sectionTitle}>UstaBul'a hoş geldin</Text>
